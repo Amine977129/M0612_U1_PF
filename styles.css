@@ -1,0 +1,678 @@
+
+/* 
+   1. GLOBAL VARIABLES
+ */
+
+:root {
+    --bg-color: #f4f5fb;
+    --card-bg: #ffffff;
+    --accent: #6658e8;
+    --accent-hover: #5143d4;
+    --text-main: #20213a;
+    --text-muted: #85869d;
+    --border-color: #ececf4;
+    --header-bg: #f8f8fd;
+    --success: #16b88a;
+    --danger: #ef5570;
+    --shadow: 0 8px 28px rgba(42, 43, 90, 0.07);
+}
+
+/* 
+   2. RESET
+ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f4f5fb, #eeefff);
+    color: var(--text-main);
+    padding: 35px;
+    min-height: 100vh;
+}
+
+/* 
+   3. HEADER
+ */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding: 10px 5px 25px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--accent);
+}
+
+/* 
+   4. FORM
+ */
+
+.form-container {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+input,
+select {
+    background: #fafaff;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 13px 15px;
+    border-radius: 10px;
+    flex-grow: 1;
+    min-width: 130px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(102, 88, 232, 0.12);
+}
+
+option {
+    background: white;
+    color: var(--text-main);
+}
+
+/* 
+   5. BUTTONS
+ */
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button.btn-primary {
+    background: linear-gradient(135deg, #7668f2, #5143d4);
+    color: white;
+    padding: 13px 23px;
+    box-shadow: 0 5px 14px rgba(102, 88, 232, 0.25);
+}
+
+button.btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 8px 20px rgba(102, 88, 232, 0.3);
+}
+
+/* 
+   6. KANBAN BOARD
+ */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+/* 
+   7. COLUMNS
+ */
+
+.column {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.25s;
+}
+
+.column:hover {
+    box-shadow: 0 12px 32px rgba(42, 43, 90, 0.1);
+}
+
+.column-header {
+    padding: 21px;
+    background: var(--header-bg);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.column-header h2 {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.toggle-icon {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+/* Column colors */
+
+.column:nth-child(1) .column-header {
+    border-top: 4px solid #f59e0b;
+}
+
+.column:nth-child(2) .column-header {
+    border-top: 4px solid #6366f1;
+}
+
+.column:nth-child(3) .column-header {
+    border-top: 4px solid #10b981;
+}
+
+/* 
+   8. TASK CONTAINER
+ */
+
+.column-content {
+    padding: 16px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    transition: all 0.3s ease;
+}
+
+.column-content.collapsed {
+    display: none;
+}
+
+/*
+   9. TASK CARDS
+*/
+
+.task-card {
+    background: white;
+    border: 1px solid #eeeeF6;
+    border-radius: 13px;
+    padding: 18px;
+    position: relative;
+    box-shadow: 0 3px 10px rgba(42, 43, 90, 0.04);
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(42, 43, 90, 0.1);
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.task-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Completed task */
+
+.task-card.completed {
+    border-left: 4px solid var(--success);
+    background: #f3fcf8;
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* 
+   10. TASK ACTIONS
+ */
+
+.actions {
+    display: flex;
+    gap: 7px;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button,
+select.task-status-select {
+    background: #f7f7fc;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+button:hover,
+select.task-status-select:hover {
+    background: #eeeeff;
+}
+
+button.btn-delete {
+    background: #fff1f3;
+    border-color: #ffe0e5;
+    color: var(--danger);
+}
+
+button.btn-delete:hover {
+    background: #ffe1e6;
+}
+
+/* 
+   11. SORTABLEJS - DRAG AND DROP
+ */
+
+.sortable-chosen {
+    opacity: 0.8;
+    transform: scale(1.03);
+}
+
+.sortable-ghost {
+    opacity: 0.3;
+    border: 2px dashed var(--accent);
+    background: #eeebff;
+}
+
+.sortable-drag {
+    cursor: grabbing;
+    transform: rotate(2deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/*
+   12. HELP BUTTON
+ */
+
+#btn-aide {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, #7668f2, #5143d4);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 7px 20px rgba(102, 88, 232, 0.3);
+    z-index: 100;
+}
+
+#btn-aide:hover {
+    transform: translateY(-4px);
+}
+
+/*
+   13. DRIVER.JS - GLASSMORPHISM
+ */
+.driver-overlay {
+    background: rgba(25, 25, 55, 0.55) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+.driver-popover {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+
+    color: #20213a !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    border-radius: 20px !important;
+
+    padding: 25px !important;
+    max-width: 350px !important;
+
+    box-shadow: 0 20px 50px rgba(42, 43, 90, 0.2) !important;
+}
+
+.driver-popover-title {
+    color: #6658e8 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}
+
+.driver-popover-description {
+    color: #55566d !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+.driver-popover-progress-text {
+    color: #6658e8 !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+}
+
+.driver-popover-footer {
+    margin-top: 20px !important;
+}
+
+.driver-popover-prev-btn,
+.driver-popover-next-btn {
+    border-radius: 9px !important;
+    padding: 9px 17px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    text-shadow: none !important;
+}
+
+.driver-popover-next-btn {
+    background: linear-gradient(135deg, #7668f2, #5143d4) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.driver-popover-prev-btn {
+    background: #eeecff !important;
+    color: #6658e8 !important;
+    border: none !important;
+}
+
+.driver-popover-next-btn:hover {
+    background: #5143d4 !important;
+}
+
+.driver-popover-prev-btn:hover {
+    background: #e5e2ff !important;
+}
+
+.driver-popover-close-btn {
+    color: #6658e8 !important;
+}
+
+.driver-popover-close-btn:hover {
+    color: #5143d4 !important;
+}
+
+.driver-popover-arrow {
+    border-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* =========================================
+   14. PREMIUM TOAST NOTIFICATIONS
+========================================= */
+
+.toast-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    pointer-events: none;
+}
+
+.toast {
+    position: relative;
+    overflow: hidden;
+
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    min-height: 90px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(109, 40, 217, 0.12);
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px rgba(30, 20, 60, 0.18);
+
+    pointer-events: auto;
+
+    animation: toastShow 0.45s cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Toast icon */
+
+.toast-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.toast-icon:hover {
+    transform: scale(1.15) rotate(-10deg);
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.2);
+}
+
+/* Success */
+
+.toast.success .toast-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Error / Delete */
+
+.toast.error .toast-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Toast content */
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-content strong {
+    display: block;
+    color: #25213b;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.toast-content p {
+    color: #77738b;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Close button */
+
+.toast-close {
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 23px;
+    cursor: pointer;
+    padding: 3px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.toast-close:hover {
+    color: #6d28d9;
+    transform: scale(1.2);
+}
+
+/* Progress bar */
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+    width: 100%;
+
+    background: #8b5cf6;
+    transform-origin: left;
+    animation: toastProgress 3.5s linear forwards;
+}
+
+.toast.error .toast-progress {
+    background: #ef4444;
+}
+
+/* Toast animations */
+
+@keyframes toastShow {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastProgress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+.toast.hide {
+    animation: toastHide 0.3s ease forwards;
+}
+
+@keyframes toastHide {
+    to {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.9);
+    }
+}
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 950px) {
+    .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 16px;
+    }
+
+    header {
+        margin-bottom: 22px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        flex-direction: column;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group button {
+        width: 100%;
+    }
+
+    .actions {
+        justify-content: flex-start;
+    }
+
+    #btn-aide {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .toast {
+        width: calc(100vw - 32px);
+        min-width: 0;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .toast-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 21px;
+    }
+
+    .toast-content strong {
+        font-size: 13px;
+    }
+
+    .toast-content p {
+        font-size: 11px;
+    }
+}
